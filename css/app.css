@@ -287,3 +287,17 @@ th{font-weight:600;background:var(--bg2)}
 @media(max-width:600px){.lgd{display:none}.fig .ohlc{font-size:10.5px;padding:2px 12px 4px}}
 
 @media(pointer:coarse){.art .toc a{padding:10px 14px}.tabs button{min-height:42px;padding:8px 14px}.ctl label{min-height:42px}.ctl input{width:22px;height:22px}.side a{padding:10px}.topnav a{padding-block:10px}}
+
+.kcard{display:block;width:100%;height:auto;background:radial-gradient(#e4e6ee 1px,transparent 1px) 0 0/18px 18px;border-radius:10px}
+.kcard .k-zone{fill:#f6f3ff;stroke:#e6e0fb}
+.kcard .k-ctx{fill:none;stroke:#b9bdcb;stroke-width:1.8;stroke-linejoin:round}
+.kcard .k-ctxd{fill:none;stroke:#a3a8b8;stroke-width:1.6;stroke-dasharray:5 5}
+.kcard .k-halo{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.kcard .k-leg{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.kcard .k-leg.p5{stroke:var(--blue)}.kcard .k-leg.p3{stroke:#e8590c}
+.kcard .k-b rect{fill:#14110f;stroke:#fff;stroke-width:1.5}.kcard .k-b text{font:700 10.5px var(--sans);fill:#fff}
+.kcard .k-b.cx rect{fill:#fff;stroke:#b9bdcb}.kcard .k-b.cx text{fill:#6b7185;font-weight:600}
+.cheat .lgd2{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin:0 0 14px}
+.cheat-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin:-6px 0 18px}
+.cheat-lg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.card svg.kcard{height:auto;aspect-ratio:360/170;margin-bottom:12px}

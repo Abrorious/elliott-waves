@@ -118,22 +118,7 @@ function subLeg(a,b,code,depth){
 }
 function rnd(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)/4294967296)}}
 
-function render(el){
-  const name=el.dataset.schema, t=T[name]; if(!t) return;
-  let m=M[name]||{notes:[],keys:[]};
-  if(el.dataset.chan) m={...m,notes:[{t:'line',a:2,b:4,k:1.7},{t:'par',a:2,b:4,c:3,k:1.7}],keys:['Линия через концы волн 2 и 4 — нижняя граница канала.','Параллель через вершину волны 3 — ориентир для конца волны 5.','Если пятая пробивает верхнюю линию с ускорением — возможно растяжение пятой.']};
-  const ctx=el.dataset.ctx==='0'?null:m.ctx;
-  const maxD=+(el.dataset.depth||1);
-  el.classList.add('fig','sch');
-  const sub=el.dataset.sub||(ctx?'Схема в контексте: серым — тренд до и после, цветом — сама фигура.':'Схема.');
-  el.innerHTML=`<div class="fh"><div><b>${esc(el.dataset.title||t.n)}</b><small>${esc(sub)}</small></div></div>
-  <div class="ctl"><label><input type="checkbox" class="d1" ${maxD>=1?'checked':''}> внутренние волны</label><label><input type="checkbox" class="d2"> ещё на степень глубже</label><label><input type="checkbox" class="cd"> как на графике</label><button class="btn ghost sm rep" type="button">Проиграть заново</button></div>
-  <svg role="img" aria-label="${esc(t.n)}"></svg>
-  <div class="s-leg"><span><i class="p5"></i>пятёрка (импульсное движение)</span><span><i class="p3"></i>тройка (коррекционное)</span>${ctx?'<span><i class="cx"></i>тренд вокруг фигуры</span>':''}</div>
-  ${m.keys.length?`<ol class="s-keys">${m.keys.map(k=>`<li>${k}</li>`).join('')}</ol>`:''}`;
-  const svg=el.querySelector('svg');
-
-  // ---- scene in global coordinates (y up) ----
+function scene(t,ctx,m){
   let mp,pre=[],post=[],preLbl=[],postLbl=null,zone=null;
   const P0=t.p;
   if(ctx==='corr'||ctx==='tri'){
@@ -155,6 +140,25 @@ function render(el){
     const E=mp(1,1);post=[E,[.7,.15],[1,1.1]];postLbl='(3)';preLbl=[];zone=[.02,.54];
     post.lbl2=[.7,.15,'(2)'];
   }else{mp=(x,y)=>[x,y];}
+  return {mp,pre,post,preLbl,postLbl,zone};
+}
+function render(el){
+  const name=el.dataset.schema, t=T[name]; if(!t) return;
+  let m=M[name]||{notes:[],keys:[]};
+  if(el.dataset.chan) m={...m,notes:[{t:'line',a:2,b:4,k:1.7},{t:'par',a:2,b:4,c:3,k:1.7}],keys:['Линия через концы волн 2 и 4 — нижняя граница канала.','Параллель через вершину волны 3 — ориентир для конца волны 5.','Если пятая пробивает верхнюю линию с ускорением — возможно растяжение пятой.']};
+  const ctx=el.dataset.ctx==='0'?null:m.ctx;
+  const maxD=+(el.dataset.depth||1);
+  el.classList.add('fig','sch');
+  const sub=el.dataset.sub||(ctx?'Схема в контексте: серым — тренд до и после, цветом — сама фигура.':'Схема.');
+  el.innerHTML=`<div class="fh"><div><b>${esc(el.dataset.title||t.n)}</b><small>${esc(sub)}</small></div></div>
+  <div class="ctl"><label><input type="checkbox" class="d1" ${maxD>=1?'checked':''}> внутренние волны</label><label><input type="checkbox" class="d2"> ещё на степень глубже</label><label><input type="checkbox" class="cd"> как на графике</label><button class="btn ghost sm rep" type="button">Проиграть заново</button></div>
+  <svg role="img" aria-label="${esc(t.n)}"></svg>
+  <div class="s-leg"><span><i class="p5"></i>пятёрка (импульсное движение)</span><span><i class="p3"></i>тройка (коррекционное)</span>${ctx?'<span><i class="cx"></i>тренд вокруг фигуры</span>':''}</div>
+  ${m.keys.length?`<ol class="s-keys">${m.keys.map(k=>`<li>${k}</li>`).join('')}</ol>`:''}`;
+  const svg=el.querySelector('svg');
+
+  // ---- scene in global coordinates (y up) ----
+  const P0=t.p;let {mp,pre,post,preLbl,postLbl,zone}=scene(t,ctx,m);
 
   const draw=(anim)=>{
     const W=svg.clientWidth||640,H=svg.clientHeight||320,narrow=W<560;
@@ -265,10 +269,34 @@ function render(el){
   const io=new IntersectionObserver(es=>{if(!seen&&es.some(e=>e.isIntersecting)){seen=true;io.disconnect();svg.innerHTML='';requestAnimationFrame(()=>draw(true))}},{threshold:.35});io.observe(svg);
 }
 
+
+// compact static version for cards (cheat sheet, lesson tiles)
+function card(name,W,H){
+  const t=T[name];if(!t)return'';const m=M[name]||{notes:[]};const ctx=m.ctx;
+  const {mp,pre,post,preLbl,postLbl,zone}=scene(t,ctx,m);
+  const P=t.p.map(q=>{const g=mp(q[0],q[1]);return [g[0],g[1],q[2],q[3]]});
+  const legs=[];for(let i=1;i<P.length;i++){const r=subLeg(P[i-1],P[i],P[i][3]||'3',1);legs.push({code:P[i][3]||'3',pts:[[P[i-1][0],P[i-1][1]],...r.pts]})}
+  let prePts=Array.isArray(pre)&&pre.length?pre.map(q=>[q[0],q[1]]):pre.from?[pre.from,...subLeg([...pre.from],[...pre.to],'5',1).pts.map(q=>[q[0],q[1]])]:[];
+  const ys=[...legs.flatMap(l=>l.pts.map(p=>p[1])),...prePts.map(p=>p[1]),...post.map(p=>p[1])];
+  const y0=Math.min(...ys),y1=Math.max(...ys),pl=14,pt=24,pb=22;
+  const X=x=>pl+x*(W-2*pl),Y=y=>H-pb-(y-y0)/(y1-y0||1)*(H-pt-pb);
+  const path=pts=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  let g='';
+  if(zone) g+=`<rect class="k-zone" x="${X(zone[0])}" y="4" width="${X(zone[1])-X(zone[0])+6}" height="${H-8}" rx="8"/>`;
+  if(prePts.length) g+=`<path class="k-ctx" d="${path(prePts)}"/>`;
+  if(post.length) g+=`<path class="k-ctxd" d="${path(post)}"/>`;
+  g+=`<path class="k-halo" d="${path(legs.reduce((a,l,i)=>a.concat(i?l.pts.slice(1):l.pts),[]))}"/>`;
+  legs.forEach(l=>{g+=`<path class="k-leg ${isFive(l.code)?'p5':'p3'}" d="${path(l.pts)}"/>`});
+  const badge=(x,y,txt,up,cls)=>{const w=Math.max(17,txt.length*6.4+9),cy=y+(up?-13:13);return `<g class="k-b ${cls||''}"><rect x="${x-w/2}" y="${cy-8.5}" width="${w}" height="17" rx="8.5"/><text x="${x}" y="${cy+3.8}" text-anchor="middle">${esc(txt)}</text></g>`};
+  preLbl.forEach((q,i)=>{const pv=i?preLbl[i-1][1]:0;g+=badge(X(q[0]),Y(q[1]),q[2],q[1]>=pv,'cx')});
+  if(postLbl&&post.length&&postLbl.length<5){const e=post[post.length-1],s0=post[post.length-2];g+=badge(Math.min(X(e[0]),W-20),Y(e[1]),postLbl,e[1]>=s0[1],'cx')}
+  P.forEach((p,i)=>{if(!p[2])return;const up=i===0?false:p[1]>=P[i-1][1];g+=badge(X(p[0]),Y(p[1]),p[2],up)});
+  return `<svg class="kcard" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.n)}">${g}</svg>`;
+}
 function mini(name,w,h,cls){
   const t=T[name];if(!t)return'';const P=t.p,ys=P.map(p=>p[1]);const a=Math.min(...ys),b=Math.max(...ys);
   const d=P.map((p,i)=>(i?'L':'M')+(4+p[0]*(w-8)).toFixed(1)+','+(h-4-(p[1]-a)/(b-a||1)*(h-8)).toFixed(1)).join('');
   return `<svg class="${cls||''}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
-window.Schema={T,M,build,render,mini};
+window.Schema={T,M,build,render,mini,card};
 })();

@@ -80,7 +80,8 @@ function lab(){
 }
 function cheat(){
   view.innerHTML=`<section class="band"><div class="wrap"><h1>Шпаргалка по фигурам</h1><p class="lead" style="max-width:760px;color:var(--ink2)">Правила — то, что нарушать нельзя. Ориентиры — то, что бывает чаще всего. Держите эту страницу открытой рядом с графиком.</p>
-  <div class="cheat">${C.cheat.map(c=>`<div class="card">${Schema.mini(c.s,330,120)}<h3>${c.t}</h3><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="cheat-lg"><span><i style="background:var(--blue)"></i>пятёрка</span><span><i style="background:#e8590c"></i>тройка</span><span><i style="background:repeating-linear-gradient(90deg,#a3a8b8 0 5px,transparent 5px 9px)"></i>тренд до и после фигуры</span><span><i style="background:#e6e0fb;height:10px"></i>сама фигура</span></div>
+  <div class="cheat">${C.cheat.map(c=>`<div class="card">${Schema.card(c.s,360,170)}<h3>${c.t}</h3><ul>${c.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
   <h2>Соотношения Фибоначчи</h2><div class="tbl">${C.fibTable}</div></div></section>`;
 }
 function exam(){
