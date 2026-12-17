@@ -4,12 +4,12 @@
 let DATA=null, wait=null;
 function load(){
   if(DATA) return Promise.resolve(DATA);
-  if(!wait) wait=fetch('data/examples.json?v=3').then(r=>r.json()).then(d=>{DATA={};d.forEach(e=>DATA[e.id]=e);return DATA});
+  if(!wait) wait=fetch('data/examples.json?v=5').then(r=>r.json()).then(d=>{DATA={};d.forEach(e=>DATA[e.id]=e);return DATA});
   return wait;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
-const SYM={gold:'XAU/USD',spx:'S&P 500',ndx:'NASDAQ 100',oil:'WTI',btc:'BTC/USD',eurusd:'EUR/USD'};
+const SYM={gold:'XAU/USD',spx:'S&P 500',ndx:'NASDAQ 100',oil:'WTI',btc:'BTC/USD',eurusd:'EUR/USD',tsla:'TSLA',aapl:'AAPL',nvda:'NVDA',silver:'XAG/USD'};
 function fdate(d,long){const [y,m,dd]=d.split('-');return long?`${+dd} ${MON[m-1]} ${y}`:`${MON[m-1]} ${y}`}
 function fp(v){return v<10?v.toFixed(4):v<100?v.toFixed(2):v<10000?v.toFixed(1):Math.round(v).toLocaleString('ru-RU')}
 function fpS(v){return v<10?v.toFixed(4):v<100?v.toFixed(2):Math.round(v).toLocaleString('ru-RU')}

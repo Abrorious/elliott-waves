@@ -34,7 +34,7 @@ function home(){
   view.innerHTML=`<section class="hero"><div class="txt"><h1>Волны Эллиотта: от правил до сделки</h1>
   <p class="lead">Курс для тех, кто уже торгует. Все виды коррекций разобраны до уровня NEoWave, каждая фигура проверена на реальных графиках золота, индексов, нефти, биткоина и валют.</p>
   <div class="cta"><a class="btn" href="#${firstOpen()}">${Object.keys(prog).length?'Продолжить':'Начать с первого урока'}</a><a class="btn ghost" href="#m05">Сразу к коррекциям</a></div>
-  <div class="figs"><div><b>${C.modules.length}</b><span>уроков</span></div><div><b>12</b><span>разборов реальных графиков</span></div><div><b>${qn+C.chartQuiz.length}</b><span>вопросов с разбором</span></div></div></div>
+  <div class="figs"><div><b>${C.modules.length}</b><span>уроков</span></div><div><b>14</b><span>разборов реальных графиков</span></div><div><b>${qn+C.chartQuiz.length}</b><span>вопросов с разбором</span></div></div></div>
   <div class="stage" id="herostage"></div></section>
   <section class="band"><div class="wrap">${parts}
   <div class="part"><h2>На чём основан курс</h2><span>Десять книг, из которых взято то, что выдерживает проверку графиком</span></div>

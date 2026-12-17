@@ -199,22 +199,40 @@ th{font-weight:600;background:var(--bg2)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* schematic */
-.sch svg{display:block;width:100%;height:clamp(240px,34vw,360px)}
+.sch svg{display:block;width:100%;height:clamp(280px,38vw,400px)}
 .sch svg{background:linear-gradient(#fbfbfd,#fff);background-image:radial-gradient(#e4e6ee 1px,transparent 1px);background-size:22px 22px}
-.sch .s-halo{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
-.sch .s-seg{stroke-width:3.4;stroke-linecap:round}.sch .s-seg.thin{stroke-width:2.2}
-.sch .s-seg.imp{stroke:var(--blue)}.sch .s-seg.corr{stroke:var(--red)}
-.sch .s-l1{fill:none;stroke:#8a90a3;stroke-width:1.5;stroke-linejoin:round}
-.sch .s-l2{fill:none;stroke:#c3c7d3;stroke-width:1;stroke-linejoin:round}
-.sch .s-dot{fill:#fff;stroke-width:2}.sch .s-dot.imp{stroke:var(--blue)}.sch .s-dot.corr{stroke:var(--red)}
-.sch .s-badge rect{stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(20,17,15,.18))}
-.sch .s-badge.imp rect{fill:var(--blue)}.sch .s-badge.corr rect{fill:var(--red)}
+.sch .s-halo{fill:none;stroke:#fff;stroke-width:10;stroke-linejoin:round;stroke-linecap:round}
+.sch .s-fig{fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.sch .s-fig.p5{stroke:var(--blue)}.sch .s-fig.p3{stroke:#e8590c}
+.sch .s-fig.ghost{stroke-width:2;opacity:.55}
+.sch .s-ctx{fill:none;stroke:#b4b9c8;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.sch .s-ctxd{fill:none;stroke:#9aa0b2;stroke-width:2;stroke-dasharray:6 6}
+.sch .s-zbg{fill:#f6f3ff;stroke:#e6e0fb;stroke-width:1}
+.sch .s-zt{font:600 13px var(--sans);fill:#5f4bb6}
+.sch .s-dot{fill:#fff;stroke:#14110f;stroke-width:2}
+.sch .s-badge rect{fill:#14110f;stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(20,17,15,.18))}
 .sch .s-badge text{font:700 13px var(--sans);fill:#fff}
+.sch .s-badge.cx rect{fill:#fff;stroke:#b4b9c8;stroke-width:1.5;filter:none}.sch .s-badge.cx text{fill:#6b7185;font-weight:600}
 .sch .s-badge{transform-box:fill-box}
-.sch .s-lbl1{font:600 12px var(--sans);fill:#5b6175;paint-order:stroke;stroke:#fff;stroke-width:4px}
-.sch .s-guide{stroke:#0e8a8c;stroke-dasharray:5 5;stroke-width:1.2;fill:none;opacity:.6}
-.sch .s-zone{fill:var(--red);opacity:.08}
-.sch .s-note{font:500 12px var(--sans);fill:var(--ink2)}
+.sch .s-tag rect{fill:#fff;stroke-width:1.5}.sch .s-tag text{font:700 11.5px var(--sans)}
+.sch .s-tag.p5 rect{stroke:var(--blue)}.sch .s-tag.p5 text{fill:var(--blue)}
+.sch .s-tag.p3 rect{stroke:#e8590c}.sch .s-tag.p3 text{fill:#c2410c}
+.sch .s-lbl1{font:600 11.5px var(--sans);fill:#5b6175;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.sch .s-guide{stroke:#0e8a8c;stroke-dasharray:5 5;stroke-width:1.3;fill:none;opacity:.75}
+.sch .s-zone{fill:#e03131;opacity:.09}
+.sch .s-zl{font:500 11.5px var(--sans);fill:#c92a2a}
+.sch .s-band{fill:#0e8a8c;opacity:.1}.sch .s-bl{stroke:#0e8a8c;stroke-width:1;stroke-dasharray:2 3}
+.sch .s-bt{font:600 10.5px var(--sans);fill:#0e8a8c}
+.sch .s-hl{stroke:#14110f;stroke-width:1;stroke-dasharray:4 4;opacity:.55}
+.sch .s-nl{font:600 12px var(--sans);fill:#14110f;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.sch .s-rail{stroke:#e3e5ec;stroke-width:1}.sch .s-tick{stroke:#c8ccd8;stroke-width:1;stroke-dasharray:2 3}
+.sch .s-bar.p5{fill:var(--blue)}.sch .s-bar.p3{fill:#e8590c}.sch .s-bart{font:700 12px var(--sans);fill:#14110f}
+.sch .s-wick{stroke:#7a8093;stroke-width:1}.sch .s-cdl.up{fill:#fff;stroke:#2f9e44;stroke-width:1}.sch .s-cdl.dn{fill:#e03131;stroke:#e03131;stroke-width:1}
+.sch .s-leg{display:flex;gap:16px;flex-wrap:wrap;padding:8px 16px 0;font-size:13px;color:var(--ink2)}
+.sch .s-leg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sch .s-leg i.p5{background:var(--blue)}.sch .s-leg i.p3{background:#e8590c}.sch .s-leg i.cx{background:repeating-linear-gradient(90deg,#9aa0b2 0 5px,transparent 5px 9px)}
+.sch .s-keys{margin:10px 16px 16px;padding:12px 14px 12px 34px;background:var(--bg2);border-radius:10px;font-size:14.5px;line-height:1.5}
+.sch .s-keys li{margin:3px 0}
 
 /* quiz */
 .quiz{margin:2.4em 0 0;padding:22px;border-radius:16px;background:var(--bg2)}
