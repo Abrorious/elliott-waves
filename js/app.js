@@ -47,6 +47,7 @@ function lesson(m){
   const i=C.modules.indexOf(m),prev=C.modules[i-1],next=C.modules[i+1];
   const side=C.parts.map((p,pi)=>`<div class="lbl">${p.t}</div>${C.modules.filter(x=>x.part===pi).map(x=>`<a href="#${x.id}" class="${x===m?'on':''} ${done(x.id)?'done':''}"><span class="k">${done(x.id)?'✓':x.n}</span>${esc(x.title)}</a>`).join('')}`).join('');
   view.innerHTML=`<div class="lesson"><nav class="side">${side}</nav><article class="art">
+   <details class="mnav"><summary>Урок ${m.n} из ${C.modules.length} · все уроки</summary><nav>${side}</nav></details>
    <div class="kick">Урок ${m.n} · ${m.minutes} минут</div><h1>${esc(m.title)}</h1><p class="lead">${m.lead}</p>
    <ul class="toc">${m.sections.map((s,k)=>`<li><a href="#${m.id}" data-go="s${k}">${s.h}</a></li>`).join('')}<li><a href="#${m.id}" data-go="quiz">Тест</a></li></ul>
    ${m.sections.map((s,k)=>`<section id="s${k}"><h2>${s.h}</h2>${s.html}</section>`).join('')}
