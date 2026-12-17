@@ -261,7 +261,8 @@ function render(el){
   };
   el.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>draw(false)));
   el.querySelector('.rep').addEventListener('click',()=>{svg.innerHTML='';requestAnimationFrame(()=>draw(true))});
-  let first=true;const ro=new ResizeObserver(()=>{draw(first);first=false});ro.observe(svg);
+  let seen=false;const ro=new ResizeObserver(()=>draw(false));ro.observe(svg);
+  const io=new IntersectionObserver(es=>{if(!seen&&es.some(e=>e.isIntersecting)){seen=true;io.disconnect();svg.innerHTML='';requestAnimationFrame(()=>draw(true))}},{threshold:.35});io.observe(svg);
 }
 
 function mini(name,w,h,cls){
