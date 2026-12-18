@@ -1,8 +1,8 @@
 /* WebGL scenes (three.js r128). Decorative: every scene has an SVG fallback. */
 (function(){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim()||'#1d2bd8'}
-function col(c){try{return new THREE.Color(c)}catch(e){return new THREE.Color('#1d2bd8')}}
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim()||'#2a36d9'}
+function col(c){try{return new THREE.Color(c)}catch(e){return new THREE.Color('#2a36d9')}}
 function resolve(v){const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
 function rgb(s){const m=s.match(/[\d.]+/g)||[29,43,216];return new THREE.Color(m[0]/255,m[1]/255,m[2]/255)}
 
@@ -12,7 +12,7 @@ function wavePts(depth,w,h){
 }
 function textSprite(t,color,size){
   const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
-  x.font=`700 ${size||74}px Inter, sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.font=`700 ${size||74}px Onest, sans-serif`;x.textAlign='center';x.textBaseline='middle';
   x.lineWidth=14;x.strokeStyle='rgba(255,255,255,.92)';x.strokeText(t,64,66);x.fillStyle=color;x.fillText(t,64,66);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(1.1,1.1,1);return s;
 }
@@ -42,7 +42,7 @@ function hero(el){
   });
   // labels on the main degree
   const P=Schema.T.cycle.p;
-  const sprites=P.slice(1).map(p=>{const s=textSprite(p[2],/[ABC]/.test(p[2])?'#d9480f':'#1d2bd8');s.position.set((p[0]-.5)*12,(p[1]-.5)*6.4+.55,.6);s.material.opacity=reduce?1:0;root.add(s);return s});
+  const sprites=P.slice(1).map(p=>{const s=textSprite(p[2],/[ABC]/.test(p[2])?'#e0561a':'#2a36d9');s.position.set((p[0]-.5)*12,(p[1]-.5)*6.4+.55,.6);s.material.opacity=reduce?1:0;root.add(s);return s});
   // floor grid of points
   const gp=[];for(let i=-20;i<=20;i++)for(let j=-10;j<=10;j++)gp.push(i*.6,-4.2,j*.6);
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));
@@ -86,7 +86,7 @@ function fractal(el){
     // vertical drop lines from main pivots
     if(d===0) p.forEach(v=>{const l=new THREE.BufferGeometry().setFromPoints([v,new THREE.Vector3(v.x,v.y,2.5)]);const ln=new THREE.Line(l,new THREE.LineDashedMaterial({color:ink,dashSize:.12,gapSize:.12,transparent:true,opacity:.35}));ln.computeLineDistances();g.add(ln)});
   });
-  Schema.T.cycle.p.slice(1).forEach(p=>{const s=textSprite(p[2],/[ABC]/.test(p[2])?'#d9480f':'#14110f',64);s.position.set((p[0]-.5)*10,(p[1]-.5)*5+.5,-2.5);s.scale.set(.8,.8,1);g.add(s)});
+  Schema.T.cycle.p.slice(1).forEach(p=>{const s=textSprite(p[2],/[ABC]/.test(p[2])?'#e0561a':'#12131c',64);s.position.set((p[0]-.5)*10,(p[1]-.5)*5+.5,-2.5);s.scale.set(.8,.8,1);g.add(s)});
   let rx=0,ry=0,drag=null;
   el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,ry,rx];el.setPointerCapture(e.pointerId)});
   el.addEventListener('pointermove',e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*.01;rx=Math.max(-.8,Math.min(.8,drag[3]+(e.clientY-drag[1])*.01))});
